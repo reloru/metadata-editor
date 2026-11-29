@@ -5,7 +5,8 @@ Static web app (PWA) served by a Cloudflare Worker. Reads and edits metadata in 
 ## Layout
 - `public/` — the app. `index.html`, `app.css`, `app.js` (UI), `editor.js` (format-agnostic open/save), `fields.js` (field model), `bytes.js`, `text.js`, `genres.js` (ID3v1 genre table), `cbor.js`, `der.js` (X.509 / RFC 3161 reader for C2PA display), `c2pa.js`, `id3.js`, `mp3.js`, `riff.js`, `bmff.js`, `tiff.js` (EXIF reader, in-place GPS removal), `exifedit.js` (append-only EXIF writer: per-tag edit/add/remove, thumbnail removal), `xmpedit.js` (XMP property edit/add/remove by splicing changed ranges), `photoinfo.js` (synced caption/keywords/date taken across EXIF and XMP), `image.js` (JPEG/PNG/WebP), `flac.js`, `aiff.js`, `heif.js` (HEIC/AVIF view + in-place GPS removal), `ogg.js` (Vorbis/Opus comments), `tiffimg.js` (TIFF/DNG view + in-place GPS removal within the first 4 MB), `gif.js` (comments, XMP/ICC/app extensions; walks the file through a 1 MB window), `manifest.webmanifest`, icons.
 - `src/worker.js` — serves `env.ASSETS`, adds CSP / nosniff / no-referrer headers.
-- `test/` — `node --test`; synthetic fixtures built in `test/fixtures.js`. No real audio is committed.
+- `test/` — `node --test`; synthetic fixtures built in `test/fixtures.js`. Tests use no real media files.
+- `DevMedia/` — real sample files (Suno and other MP3/WAV, iPhone JPEG/PNG/HEIC/MOV) the owner uploads for manual checks against the app. Not used by tests, not deployed (only `public/` is served). Pushes that change only this folder skip CI.
 - `tools/make-icons.js` — regenerates the PNG icons (`node tools/make-icons.js`).
 - `wrangler.jsonc`, `.github/workflows/ci.yml` (tests on PR and push to main; deploy on push to main). The deploy job stamps the short commit ID into `BUILD` in `public/editor.js`; the page shows it under the file picker.
 
