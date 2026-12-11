@@ -9,6 +9,9 @@ on:
     paths-ignore:
       - 'DevMedia/**'
 
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest

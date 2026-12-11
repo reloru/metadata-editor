@@ -22,8 +22,11 @@ const SKIP = /^(xmlns|rdf|xml|x):/;
 function escText(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 function escAttr(s) { return escText(s).replace(/"/g, '&quot;'); }
 
+// Every regex metacharacter, backslash included: names come from the file and must match literally.
+function escRe(s) { return s.replace(/[\\^$.*+?()[\]{}|/]/g, '\\$&'); }
+
 function matchClose(xml, name, from) {
-  const open = new RegExp(`<${name.replace(/[.]/g, '\\.')}(?=[\\s/>])`, 'g');
+  const open = new RegExp(`<${escRe(name)}(?=[\\s/>])`, 'g');
   const close = `</${name}>`;
   let depth = 1;
   let i = from;
